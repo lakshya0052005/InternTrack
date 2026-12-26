@@ -202,14 +202,20 @@ See [TESTING.md](./TESTING.md) for the full automated test breakdown, manual tes
 
 ## 8. AI Development Experience with Code0
 
-*(Template — fill in after using the Code0 VS Code extension yourself)*
+- **Overall Workflow:** Used Code0 as an AI-powered development assistant in VS Code to understand code, explore implementation approaches, debug issues, and improve different parts of the InternTrack project. Also used Antigravity during the development process for architecture, implementation, and debugging.
 
-- **Overall Workflow**:
-- **What Worked Well**:
-- **What Required Manual Review / Verification**:
-- **Key Lessons Learned**:
+- **What Worked Well:** Code0 helped in understanding unfamiliar code, identifying potential bugs, suggesting improvements, and explaining backend and frontend logic. It was useful for working with React components, Express APIs, authentication, and database operations.
 
-*(Note: Antigravity was also used during development.)*
+- **What Required Manual Review / Verification:** AI-generated suggestions were not accepted blindly. I manually reviewed the code, checked API responses, verified database operations, tested authentication and authorization, and ensured that frontend functionality worked correctly. Automated tests were also executed using Jest and Supertest.
+
+- **Key Lessons Learned:**
+  - AI tools can speed up development and reduce debugging time.
+  - Understanding generated code is important before implementing it.
+  - Manual testing and verification are necessary to ensure correctness.
+  - Writing clear prompts helps obtain more relevant technical suggestions.
+  - AI should support problem-solving rather than replace fundamental programming knowledge.
+
+*Note: Antigravity was also used during development.*
 
 ---
 
