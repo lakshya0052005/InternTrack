@@ -215,34 +215,32 @@ See [TESTING.md](./TESTING.md) for the full automated test breakdown, manual tes
 
 ## 9. Specific Tasks Done with Code0
 
-*(Template — fill in 3–5 specific tasks you personally completed using Code0)*
+### Task 1: Backend API Development
+- **Task**: Worked on developing REST APIs for internship application management, including creating, updating, retrieving, and deleting application records.
+- **How Code0 helped**: Assisted in understanding API implementation, reviewing controller logic, and identifying potential issues in request handling.
+- **What I verified**: Tested API endpoints using valid and invalid inputs and checked appropriate HTTP status codes and responses.
+- **Final outcome**: Implemented and verified functional CRUD APIs for managing internship applications.
 
-### Task 1
-- **Task**:
-- **How Code0 helped**:
-- **What I verified**:
-- **Final outcome**:
+### Task 2: User Authentication and Security
+- **Task**: Implemented user registration, login, JWT authentication, and protected routes.
+- **How Code0 helped**: Assisted in reviewing authentication logic, understanding JWT middleware, and identifying potential security issues.
+- **What I verified**: Checked password hashing, token validation, unauthorized access, and user-specific data access.
+- **Final outcome**: Established secure authentication and access control for individual users.
 
-### Task 2
-- **Task**:
-- **How Code0 helped**:
-- **What I verified**:
-- **Final outcome**:
+### Task 3: Dashboard and Application Management
+- **Task**: Developed the React dashboard with application statistics, status tracking, search, filtering, and sorting functionality.
+- **How Code0 helped**: Assisted in reviewing React components, understanding state management, and debugging frontend functionality.
+- **What I verified**: Tested status updates, search results, filters, dashboard counts, and application data synchronization.
+- **Final outcome**: Created an interactive dashboard for efficiently managing internship applications.
 
-### Task 3
-- **Task**:
-- **How Code0 helped**:
-- **What I verified**:
-- **Final outcome**:
+### Task 4: Input Validation and Error Handling
+- **Task**: Implemented client-side and server-side validation with centralized API error handling.
+- **How Code0 helped**: Assisted in reviewing validation conditions, identifying edge cases, and improving error-handling logic.
+- **What I verified**: Tested invalid inputs, duplicate email registration, malformed IDs, missing fields, and unauthorized requests.
+- **Final outcome**: Improved application reliability and ensured consistent error responses.
 
-### Task 4 *(optional)*
-- **Task**:
-- **How Code0 helped**:
-- **What I verified**:
-- **Final outcome**:
-
-### Task 5 *(optional)*
-- **Task**:
-- **How Code0 helped**:
-- **What I verified**:
-- **Final outcome**:
+### Task 5: Automated Testing and Bug Fixing
+- **Task**: Developed and executed automated backend tests using Jest, Supertest, and MongoDB Memory Server.
+- **How Code0 helped**: Assisted in understanding test failures, debugging backend issues, and reviewing test scenarios.
+- **What I verified**: Executed the automated test suites and verified 13 passing API tests across 2 test suites.
+- **Final outcome**: Improved backend reliability and verified authentication, CRUD operations, user isolation, and dashboard statistics.
