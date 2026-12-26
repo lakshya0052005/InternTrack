@@ -1,0 +1,248 @@
+# InternTrack
+
+InternTrack is a full-stack MERN (MongoDB, Express, React, Node.js) internship application tracker designed to help students stay on top of application statuses, upcoming deadlines, and overdue follow-ups in one organized dashboard.
+
+> **AI Tooling Transparency**: Built with assistance from **Antigravity** (architecture, implementation, debugging, and verification) alongside **Code0** (sections 8 and 9 below are reserved for my own Code0 VS Code extension workflow).
+
+---
+
+## 1. Project Description
+
+Students applying to dozens of internships often lose track of where they applied, what stage each application is in, which assessments or application deadlines are due soon, and whom they still need to follow up with. InternTrack solves this with per-user authentication, full application management, fast search/filtering/sorting/pagination, and an actionable deadline & follow-up dashboard.
+
+---
+
+## 2. Features and Functionality
+
+- **User Authentication & Isolation**
+  - Register, login, session verification (`/api/auth/me`), and logout using JWT (`Bearer` tokens) and `bcrypt` password hashing.
+  - Every user can view, edit, and delete only their own internship applications.
+- **Application Management (CRUD)**
+  - Create, view, edit, and delete applications with: `company`, `role`, `jobLink`, `location`, `status` (`Saved`, `Applied`, `Assessment`, `Interview`, `Offer`, `Rejected`), `appliedDate`, `deadline`, `followUpDate`, and `notes`.
+  - Quick inline stage selector on every application card plus a full View/Edit modal.
+  - Two-step inline delete confirmation (`Delete` → `Confirm / Cancel`) to prevent accidental deletion.
+- **Search, Filter, Sort & Pagination**
+  - Debounced case-insensitive search across `company` and `role` (regex-safe).
+  - Filter by status (`All` or any of the 6 stages, also clickable from the dashboard status cards).
+  - Sort by newest added, applied date, deadline, or follow-up date.
+  - Server-side pagination with Next/Previous controls.
+- **Dashboard & Reminders**
+  - Live counts per status plus total applications.
+  - **Deadlines in Next 7 Days** panel (active applications due within 7 days).
+  - **Overdue Follow-ups** panel (active applications whose follow-up date has passed).
+- **Responsive UI & Error Handling**
+  - Plain CSS responsive layout (`desktop`, `tablet`, `mobile <=640px`) with loading spinners, empty states, dismissible success/error alerts, and client + server validation.
+
+---
+
+## 3. Technologies Used
+
+- **Frontend**: React 19 (Vite), React Router (`react-router-dom`), Axios, Plain CSS
+- **Backend**: Node.js, Express 5, Mongoose (MongoDB), `bcrypt`, `jsonwebtoken`, `dotenv`, `cors`, `helmet`, `express-rate-limit`
+- **Testing**: Jest, Supertest, `mongodb-memory-server`
+
+---
+
+## 4. Architecture
+
+### System Flow
+
+```mermaid
+flowchart LR
+    U["Student Browser (React + Vite)"] -->|"HTTPS / JSON + Bearer JWT"| API["Express REST API"]
+    API -->|"helmet + cors + rateLimit"| AUTH["Auth Routes (/api/auth)"]
+    API -->|"protect JWT middleware"| APPS["Application Routes (/api/applications)"]
+    AUTH -->|"Mongoose User Model"| DB[("MongoDB")]
+    APPS -->|"Owner Check + Mongoose Application Model"| DB
+    API -->|"Central Error Handler"| ERR["Uniform JSON Errors (400/401/403/404/409/500)"]
+```
+
+### Folder Structure
+
+```text
+InternTrack/
+├── .gitignore
+├── PLAN.md
+├── README.md
+├── TESTING.md
+├── client/
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── public/favicon.svg
+│   └── src/
+│       ├── api/            # Axios client & auth/application API calls
+│       ├── components/     # Navbar, ProtectedRoute, StatsPanel, Filters, Card, Modal, Pagination
+│       ├── context/        # AuthContext (session restoration & auth helpers)
+│       ├── pages/          # LoginPage, RegisterPage, DashboardPage
+│       ├── utils/          # Constants, UTC date helpers, client validation
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── index.css
+└── server/
+    ├── .env.example
+    ├── package.json
+    ├── jest.config.js
+    ├── app.js              # Express app setup (middleware, routes, error handler)
+    ├── server.js           # Loads env, connects MongoDB, starts HTTP server
+    ├── config/             # db.js (Mongoose connection)
+    ├── controllers/        # authController.js, applicationController.js
+    ├── middleware/         # authMiddleware, rateLimiter, validateRequest, errorMiddleware
+    ├── models/             # User.js, Application.js
+    ├── routes/             # authRoutes.js, applicationRoutes.js
+    ├── validators/         # authValidator.js, applicationValidator.js
+    └── tests/              # setup.js, auth.test.js, applications.test.js
+```
+
+### REST API Reference
+
+| Method | Endpoint | Auth | Description | Status Codes |
+|---|---|---|---|---|
+| `GET` | `/api/health` | Public | Server & database connectivity check | `200` |
+| `POST` | `/api/auth/register` | Public (rate-limited) | Register user and return JWT | `201`, `400`, `409`, `429` |
+| `POST` | `/api/auth/login` | Public (rate-limited) | Login with email/password and return JWT | `200`, `400`, `401`, `429` |
+| `GET` | `/api/auth/me` | Protected | Return current authenticated user | `200`, `401` |
+| `POST` | `/api/auth/logout` | Protected | Confirm logout (client clears JWT) | `200`, `401` |
+| `GET` | `/api/applications/stats` | Protected | Status counts, 7-day deadlines, overdue follow-ups | `200`, `401` |
+| `GET` | `/api/applications` | Protected | List own applications (`search`, `status`, `sortBy`, `order`, `page`, `limit`) | `200`, `400`, `401` |
+| `POST` | `/api/applications` | Protected | Create a new application | `201`, `400`, `401` |
+| `GET` | `/api/applications/:id` | Protected (owner) | Get one application by ID | `200`, `400`, `401`, `403`, `404` |
+| `PUT` | `/api/applications/:id` | Protected (owner) | Update application fields or status | `200`, `400`, `401`, `403`, `404` |
+| `DELETE` | `/api/applications/:id` | Protected (owner) | Delete application | `200`, `400`, `401`, `403`, `404` |
+
+---
+
+## 5. Setup and Installation
+
+### Prerequisites
+- Node.js (v18+ recommended; verified on Node v24.15.0)
+- MongoDB running locally on `mongodb://127.0.0.1:27017` or a MongoDB Atlas connection URI
+
+### 1. Clone and Install Dependencies
+```bash
+git clone <your-repo-url>
+cd InternTrack
+
+cd server
+npm install
+
+cd ../client
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Create `server/.env` from `server/.env.example`:
+```bash
+cp server/.env.example server/.env
+```
+Update `server/.env` with your local/Atlas MongoDB URI and a strong random `JWT_SECRET`:
+```env
+PORT=5000
+NODE_ENV=development
+MONGO_URI=mongodb://127.0.0.1:27017/interntrack
+JWT_SECRET=replace_with_a_long_random_secret_key
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+```
+
+Create `client/.env` from `client/.env.example`:
+```bash
+cp client/.env.example client/.env
+```
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+---
+
+## 6. How to Run and Test
+
+### Start Backend Server
+```bash
+cd server
+npm run dev
+# Runs on http://localhost:5000
+```
+
+### Start Frontend App
+```bash
+cd client
+npm run dev
+# Runs on http://localhost:5173
+```
+
+### Run Automated API Tests
+```bash
+cd server
+npm test
+```
+
+### Build Frontend for Production
+```bash
+cd client
+npm run build
+```
+
+See [TESTING.md](./TESTING.md) for the full automated test breakdown, manual test checklist, bugs found and fixed, and known limitations.
+
+---
+
+## 7. Screenshots
+
+*(Placeholders — add real screenshots after running locally)*
+
+- **Login / Register View**: `![Login Screen](./docs/screenshots/login.png)`
+- **Dashboard Overview & Reminders**: `![Dashboard Overview](./docs/screenshots/dashboard.png)`
+- **Add / Edit Application Modal**: `![Application Modal](./docs/screenshots/modal.png)`
+- **Mobile Responsive View**: `![Mobile View](./docs/screenshots/mobile.png)`
+
+---
+
+## 8. AI Development Experience with Code0
+
+*(Template — fill in after using the Code0 VS Code extension yourself)*
+
+- **Overall Workflow**:
+- **What Worked Well**:
+- **What Required Manual Review / Verification**:
+- **Key Lessons Learned**:
+
+*(Note: Antigravity was also used during development.)*
+
+---
+
+## 9. Specific Tasks Done with Code0
+
+*(Template — fill in 3–5 specific tasks you personally completed using Code0)*
+
+### Task 1
+- **Task**:
+- **How Code0 helped**:
+- **What I verified**:
+- **Final outcome**:
+
+### Task 2
+- **Task**:
+- **How Code0 helped**:
+- **What I verified**:
+- **Final outcome**:
+
+### Task 3
+- **Task**:
+- **How Code0 helped**:
+- **What I verified**:
+- **Final outcome**:
+
+### Task 4 *(optional)*
+- **Task**:
+- **How Code0 helped**:
+- **What I verified**:
+- **Final outcome**:
+
+### Task 5 *(optional)*
+- **Task**:
+- **How Code0 helped**:
+- **What I verified**:
+- **Final outcome**:
