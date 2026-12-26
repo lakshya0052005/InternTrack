@@ -191,12 +191,17 @@ See [TESTING.md](./TESTING.md) for the full automated test breakdown, manual tes
 
 ## 7. Screenshots
 
-*(Placeholders — add real screenshots after running locally)*
+### Login View
+![Login Screen](./docs/screenshots/login.png)
 
-- **Login / Register View**: `![Login Screen](./docs/screenshots/login.png)`
-- **Dashboard Overview & Reminders**: `![Dashboard Overview](./docs/screenshots/dashboard.png)`
-- **Add / Edit Application Modal**: `![Application Modal](./docs/screenshots/modal.png)`
-- **Mobile Responsive View**: `![Mobile View](./docs/screenshots/mobile.png)`
+### Dashboard Overview & Reminders
+![Dashboard Overview](./docs/screenshots/dashboard.png)
+
+### Add / Edit Application Modal
+![Application Modal](./docs/screenshots/modal.png)
+
+### Mobile Responsive View
+![Mobile View](./docs/screenshots/mobile.png)
 
 ---
 
