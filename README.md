@@ -121,7 +121,7 @@ InternTrack/
 
 ### 1. Clone and Install Dependencies
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/lakshya0052005/InternTrack.git
 cd InternTrack
 
 cd server
